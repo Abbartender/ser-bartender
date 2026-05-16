@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Lanzamiento para Bartenders | Agustín Balegno</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --secondary: #d4a574;
+            --accent: #8b6f47;
+            --bg: #fdfbf7;
+            --text: #2d2d2d;
+            --text-light: #666;
+            --border: #e8e3d8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .cta-header {
+            padding: 12px 28px;
+            background: var(--primary);
+            color: var(--bg);
+            border: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-header:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 300px;
+            background: radial-gradient(ellipse at center, rgba(212, 165, 116, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-size: 72px;
+            margin-bottom: 32px;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 22px;
+            color: var(--text-light);
+            margin-bottom: 48px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Section */
+        .problem {
+            padding: 100px 0;
+            background: linear-gradient(to bottom, var(--bg) 0%, #f5f1e8 100%);
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 64px;
+        }
+
+        .problem-card {
+            padding: 48px 40px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: var(--secondary);
+            transition: height 0.4s ease;
+        }
+
+        .problem-card:hover::before {
+            height: 100%;
+        }
+
+        .problem-card h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .problem-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Section Header */
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .section-title {
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+
+        .section-subtitle {
+            font-size: 20px;
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Solution Section */
+        .solution {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 64px;
+        }
+
+        .solution-text h3 {
+            font-size: 42px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .solution-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .solution-features {
+            list-style: none;
+        }
+
+        .solution-features li {
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 16px;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .solution-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        /* Includes Section */
+        .includes {
+            padding: 100px 0;
+            background: var(--primary);
+            color: var(--bg);
+        }
+
+        .includes .section-label,
+        .includes .section-title,
+        .includes .section-subtitle {
+            color: var(--bg);
+        }
+
+        .includes .section-subtitle {
+            opacity: 0.8;
+        }
+
+        .includes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 64px;
+        }
+
+        .include-item {
+            padding: 48px 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .include-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-4px);
+        }
+
+        .include-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: var(--secondary);
+            margin-bottom: 16px;
+            font-weight: 300;
+        }
+
+        .include-item h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+            color: var(--bg);
+        }
+
+        .include-item p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: var(--bg);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            margin-top: 64px;
+        }
+
+        .pricing-card {
+            padding: 64px 48px;
+            border: 2px solid var(--border);
+            background: var(--bg);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--secondary);
+            background: linear-gradient(135deg, #fdfbf7 0%, #f9f5ed 100%);
+        }
+
+        .pricing-card.featured::before {
+            content: 'MÁS ELEGIDO';
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--secondary);
+            color: var(--bg);
+            padding: 6px 24px;
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-name {
+            font-size: 14px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        .pricing-title {
+            font-size: 36px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .pricing-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .pricing-amount span {
+            font-size: 24px;
+            color: var(--text-light);
+        }
+
+        .pricing-detail {
+            font-size: 16px;
+            color: var(--text-light);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .pricing-features li {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 16px;
+            color: var(--text);
+        }
+
+        .pricing-cta {
+            width: 100%;
+            padding: 20px 32px;
+            background: var(--primary);
+            color: var(--bg);
+            border: none;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pricing-cta:hover {
+            background: var(--accent);
+        }
+
+        .pricing-card.featured .pricing-cta {
+            background: var(--secondary);
+        }
+
+        .pricing-card.featured .pricing-cta:hover {
+            background: var(--accent);
+        }
+
+        /* Authority Section */
+        .authority {
+            padding: 100px 0;
+            background: #f5f1e8;
+        }
+
+        .authority-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-top: 64px;
+        }
+
+        .authority-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 32px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .authority-text h3 {
+            font-size: 42px;
+            margin-bottom: 24px;
+            color: var(--primary);
+        }
+
+        .authority-text p {
+            font-size: 18px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        /* Final CTA */
+        .final-cta {
+            padding: 120px 0;
+            background: var(--primary);
+            text-align: center;
+            color: var(--bg);
+        }
+
+        .final-cta h2 {
+            font-size: 56px;
+            margin-bottom: 24px;
+            color: var(--bg);
+        }
+
+        .final-cta p {
+            font-size: 20px;
+            margin-bottom: 48px;
+            opacity: 0.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta-button {
+            display: inline-block;
+            padding: 24px 64px;
+            background: var(--secondary);
+            color: var(--bg);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .final-cta-button:hover {
+            background: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            background: var(--bg);
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-subtitle {
+                font-size: 18px;
+            }
+
+            .problem-grid,
+            .includes-grid,
+            .pricing-cards,
+            .solution-content,
+            .authority-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .section-title {
+                font-size: 36px;
+            }
+
+            .final-cta h2 {
+                font-size: 36px;
+            }
+
+            .authority-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="https://agustinbalegnobartender.com" class="logo">Agustín Balegno</a>
+                <a href="https://wa.me/5293512857799?text=Quiero%20formar%20a%20otros" class="cta-header">Agendar Llamada</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in-up">
+                <div class="hero-label">PROGRAMA DE LANZAMIENTO</div>
+                <h1>Transforma tu experiencia en un negocio sin salir de la barra</h1>
+                <p class="hero-subtitle">El sistema completo para bartenders con 4+ años de experiencia que quieren aumentar su facturación sin dejar lo que aman.</p>
+                <a href="#pricing" class="final-cta-button">Ver Opciones de Inversión</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">EL DILEMA DEL BARTENDER PROFESIONAL</div>
+                <h2 class="section-title">Sabes que podrías ganar más, pero...</h2>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-card fade-in-up delay-1">
+                    <h3>Estás atado al horario de la barra</h3>
+                    <p>Tu ingreso depende de las horas que trabajas detrás de la barra. Más dinero significa más horas en el mismo lugar.</p>
+                </div>
+
+                <div class="problem-card fade-in-up delay-2">
+                    <h3>Días no laborables = cero ingresos</h3>
+                    <p>Lunes, martes, miércoles... esos días que nadie pide cocteles podrían estar generándote ingresos de otra forma.</p>
+                </div>
+
+                <div class="problem-card fade-in-up delay-3">
+                    <h3>No sabes por dónde empezar</h3>
+                    <p>Tienes el conocimiento, la experiencia, la técnica... pero crear un curso, venderlo y lanzarlo parece otro mundo.</p>
+                </div>
+
+                <div class="problem-card fade-in-up delay-4">
+                    <h3>Quieres posicionarte como referente</h3>
+                    <p>Después de 4+ años en la barra, sabes que tienes algo que enseñar. Pero no tienes la estructura ni el respaldo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="solution">
+        <div class="container">
+            <div class="solution-content">
+                <div class="solution-text">
+                    <h3>La solución no es dejar la barra. Es multiplicarte.</h3>
+                    <p>Con 17 años de experiencia y múltiples cursos lanzados exitosamente, he creado el sistema que me hubiera gustado tener cuando estaba en tu posición.</p>
+                    <p>No necesitas ser un genio del marketing. No necesitas saber de tecnología. Solo necesitas tu conocimiento de bartending y este programa.</p>
+                </div>
+                <div>
+                    <ul class="solution-features">
+                        <li>Sistema probado en más de 15 lanzamientos exitosos</li>
+                        <li>Todo listo para usar: landing, app de ventas, guiones</li>
+                        <li>Mentoría 1 a 1 durante todo tu lanzamiento</li>
+                        <li>Dos modelos de negocio: pago único o revenue share</li>
+                        <li>Puedes crear tu propio curso o usar el nuestro</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Includes Section -->
+    <section class="includes">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">QUÉ INCLUYE EL PROGRAMA</div>
+                <h2 class="section-title">Todo lo que necesitas para lanzar</h2>
+                <p class="section-subtitle">No es un curso. Es un sistema completo llave en mano para que lances tu primer curso de bartending en 30 días.</p>
+            </div>
+
+            <div class="includes-grid">
+                <div class="include-item">
+                    <div class="include-number">01</div>
+                    <h3>Mentoría 1 a 1</h3>
+                    <p>Acompañamiento personalizado durante todo el lanzamiento de tu primer curso. Llamadas estratégicas, revisión de materiales, ajustes en tiempo real.</p>
+                </div>
+
+                <div class="include-item">
+                    <div class="include-number">02</div>
+                    <h3>Manual PDF Completo</h3>
+                    <p>El paso a paso para desarrollar tu propio curso desde cero: estructura, contenido, pricing, posicionamiento. O bien, usa nuestro curso listo para personalizar.</p>
+                </div>
+
+                <div class="include-item">
+                    <div class="include-number">03</div>
+                    <h3>Landing Page Lista</h3>
+                    <p>Página de ventas profesional alojada en Vercel, optimizada para conversión. Solo necesitas agregar tu info y empezar a promocionar.</p>
+                </div>
+
+                <div class="include-item">
+                    <div class="include-number">04</div>
+                    <h3>App de Ventas</h3>
+                    <p>Sistema de mensajería pre-cargado con guiones de venta probados. Responde a tus prospectos de forma eficiente y profesional.</p>
+                </div>
+
+                <div class="include-item">
+                    <div class="include-number">05</div>
+                    <h3>Guiones de Venta</h3>
+                    <p>Scripts comprobados para DM, WhatsApp, emails. Todo lo que necesitas decir en cada etapa del proceso de venta.</p>
+                </div>
+
+                <div class="include-item">
+                    <div class="include-number">06</div>
+                    <h3>Soporte Técnico</h3>
+                    <p>Asistencia completa con la configuración de tu landing, app, y cualquier aspecto técnico del lanzamiento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-label">INVERSIÓN</div>
+                <h2 class="section-title">Elige tu modelo de negocio</h2>
+                <p class="section-subtitle">Dos formas de trabajar juntos. Tú decides cuál se ajusta mejor a tu momento.</p>
+            </div>
+
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-name">Opción A</div>
+                    <h3 class="pricing-title">Pago Único</h3>
+                    <div class="pricing-amount">$1,000<span> USD</span></div>
+                    <p class="pricing-detail">Pago único por todo el sistema completo. Sin comisiones, sin revenue share. Todo es tuyo.</p>
+                    
+                    <ul class="pricing-features">
+                        <li>Mentoría 1 a 1 durante lanzamiento</li>
+                        <li>Manual completo en PDF</li>
+                        <li>Landing page lista en Vercel</li>
+                        <li>App de ventas con guiones</li>
+                        <li>100% de tus ingresos son tuyos</li>
+                        <li>Soporte técnico completo</li>
+                    </ul>
+
+                    <button class="pricing-cta" onclick="window.open('https://wa.me/5293512857799?text=Quiero%20formar%20a%20otros', '_blank')">Agendar Llamada</button>
+                </div>
+
+                <div class="pricing-card featured">
+                    <div class="pricing-name">Opción B</div>
+                    <h3 class="pricing-title">Revenue Share</h3>
+                    <div class="pricing-amount">$50<span> USD</span></div>
+                    <p class="pricing-detail">Por cada estudiante inscrito. Incluye aval oficial de Academia Agustín Balegno Bartender.</p>
+                    
+                    <ul class="pricing-features">
+                        <li>Todo lo de Opción A incluido</li>
+                        <li>Aval oficial de la academia</li>
+                        <li>Tu curso avalado por 17 años de experiencia</li>
+                        <li>Certificación con nuestro respaldo</li>
+                        <li>Sin inversión inicial</li>
+                        <li>Soporte continuo</li>
+                    </ul>
+
+                    <button class="pricing-cta" onclick="window.open('https://wa.me/5293512857799?text=Quiero%20formar%20a%20otros', '_blank')">Agendar Llamada</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authority Section -->
+    <section class="authority">
+        <div class="container">
+            <div class="authority-content">
+                <div class="authority-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">17</div>
+                        <div class="stat-label">Años de Experiencia</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">15+</div>
+                        <div class="stat-label">Cursos Lanzados</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Países</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Probado</div>
+                    </div>
+                </div>
+
+                <div class="authority-text">
+                    <h3>No es teoría. Es lo que funciona.</h3>
+                    <p>Llevo 17 años en la industria de la coctelería. He creado la Academia Agustín Balegno Bartender, lanzado cursos presenciales y online en Argentina, Ecuador y más países.</p>
+                    <p>Este programa nace de años de prueba y error, de entender qué funciona y qué no, de sistematizar lo que me tomó años descubrir.</p>
+                    <p>No te voy a enseñar teoría de marketing. Te voy a dar el sistema exacto que uso para lanzar cursos exitosos, adaptado a tu realidad como bartender.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contacto">
+        <div class="container">
+            <h2>¿Listo para tu primer lanzamiento?</h2>
+            <p>Agenda una llamada estratégica de 30 minutos. Sin compromiso. Vemos tu caso, tu momento, y si tiene sentido trabajar juntos.</p>
+            <a href="https://wa.me/5293512857799?text=Quiero%20formar%20a%20otros" class="final-cta-button">Agendar Llamada Ahora</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Academia Agustín Balegno Bartender. Todos los derechos reservados.</p>
+            <p style="margin-top: 8px;"><a href="https://agustinbalegnobartender.com" style="color: var(--accent); text-decoration: none;">agustinbalegnobartender.com</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-up').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
